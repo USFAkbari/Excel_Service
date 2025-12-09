@@ -1,80 +1,10 @@
 """
-Utility functions for Excel processing
-Includes number conversion, column detection, and safe Excel reading
+Column detection utilities
 """
 import pandas as pd
-from pathlib import Path
 
 
-def persian_to_english_number(text):
-    """
-    Convert Persian digits (۰-۹) to English digits (0-9)
-    
-    Args:
-        text: String or number that may contain Persian digits
-        
-    Returns:
-        String with English digits
-    """
-    if pd.isna(text) or text is None:
-        return text
-    
-    text = str(text)
-    persian_digits = '۰۱۲۳۴۵۶۷۸۹'
-    english_digits = '0123456789'
-    
-    translation_table = str.maketrans(persian_digits, english_digits)
-    return text.translate(translation_table)
-
-
-def english_to_persian_number(text):
-    """
-    Convert English digits (0-9) to Persian digits (۰-۹)
-    
-    Args:
-        text: String or number that may contain English digits
-        
-    Returns:
-        String with Persian digits
-    """
-    if pd.isna(text) or text is None:
-        return text
-    
-    text = str(text)
-    english_digits = '0123456789'
-    persian_digits = '۰۱۲۳۴۵۶۷۸۹'
-    
-    translation_table = str.maketrans(english_digits, persian_digits)
-    return text.translate(translation_table)
-
-
-def read_excel_safe(file_path):
-    """
-    Safely read an Excel file, handling both .xls and .xlsx formats
-    
-    Args:
-        file_path: Path to Excel file
-        
-    Returns:
-        DataFrame
-    """
-    try:
-        # Try reading with openpyxl engine (works for .xlsx)
-        df = pd.read_excel(file_path, engine='openpyxl')
-    except:
-        try:
-            # Try with xlrd engine for older .xls files
-            df = pd.read_excel(file_path, engine='xlrd')
-        except:
-            # Last resort: try without specifying engine
-            df = pd.read_excel(file_path)
-    
-    # Convert column names to strings and strip whitespace
-    df.columns = [str(col).strip() if col is not None else str(col) for col in df.columns]
-    return df
-
-
-def get_name_column_name(df):
+def get_name_column_name(df: pd.DataFrame) -> str | None:
     """Get the actual name of the name column (case-insensitive match, including Persian)."""
     persian_name_variants = ['نام و نام خانوادگی', 'نام', 'نام خانوادگی']
     
@@ -101,7 +31,7 @@ def get_name_column_name(df):
     return None
 
 
-def get_phone_column_name(df):
+def get_phone_column_name(df: pd.DataFrame) -> str | None:
     """Get the actual name of the phone column (case-insensitive match, including Persian)."""
     persian_phone_variants = ['شماره تماس', 'تلفن', 'موبایل']
     
@@ -117,7 +47,7 @@ def get_phone_column_name(df):
     return None
 
 
-def get_count_column_name(df):
+def get_count_column_name(df: pd.DataFrame) -> str | None:
     """Get the actual name of the count column (case-insensitive match, including Persian)."""
     persian_count_variants = ['تعداد', 'تعداد اعلام حضور', 'شمارش']
     
@@ -135,7 +65,7 @@ def get_count_column_name(df):
     return None
 
 
-def has_count_column(df):
+def has_count_column(df: pd.DataFrame) -> bool:
     """Check if dataframe has a 'count' column (case-insensitive, including Persian)."""
     persian_count_variants = ['تعداد', 'تعداد اعلام حضور', 'شمارش']
     
@@ -151,7 +81,7 @@ def has_count_column(df):
     return False
 
 
-def detect_columns(df):
+def detect_columns(df: pd.DataFrame) -> dict[str, str | None]:
     """
     Detect common columns in a dataframe (name, phone, count)
     
@@ -163,3 +93,4 @@ def detect_columns(df):
         'phone': get_phone_column_name(df),
         'count': get_count_column_name(df)
     }
+

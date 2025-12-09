@@ -1,0 +1,187 @@
+# Build Verification Rule
+
+## Critical Rule
+**ALWAYS build both Frontend and Admin after making any changes to ensure build issues are caught early.**
+
+## Build Process Requirements
+
+### After Frontend Changes
+**MANDATORY: Build Frontend after any changes**
+```bash
+cd Front
+npm run build
+# or
+yarn build
+```
+
+### After Admin Changes  
+**MANDATORY: Build Admin after any changes**
+```bash
+cd Admin
+npm run build
+# or
+yarn build
+```
+
+### After Backend Changes
+**RECOMMENDED: Test backend changes**
+```bash
+cd Back
+python -m pytest
+# or run specific tests
+```
+
+## Build Verification Checklist
+
+### Pre-Commit Checklist
+Before considering any task complete:
+
+1. ✅ **Frontend Build**: `cd Front && npm run build` - No errors
+2. ✅ **Admin Build**: `cd Admin && npm run build` - No errors  
+3. ✅ **TypeScript Compilation**: All TypeScript files compile without errors
+4. ✅ **Dependency Resolution**: All imports resolve correctly
+5. ✅ **Asset Generation**: All static assets generate properly
+6. ✅ **Bundle Size**: Build output is reasonable size
+
+### Build Error Handling
+If build fails:
+
+1. **STOP** - Do not proceed with other tasks
+2. **ANALYZE** - Read error messages carefully
+3. **FIX** - Address all build errors immediately
+4. **REBUILD** - Run build again to verify fixes
+5. **VERIFY** - Ensure no new errors introduced
+
+### Common Build Issues to Watch For
+
+#### TypeScript Errors
+- Type mismatches
+- Missing imports
+- Incorrect interface definitions
+- Unused variables (if strict mode enabled)
+
+#### Import/Export Issues
+- Missing file extensions
+- Incorrect relative paths
+- Circular dependencies
+- Missing dependencies in package.json
+
+#### Asset Issues
+- Missing images/fonts
+- Incorrect asset paths
+- Build tool configuration errors
+
+#### Environment Issues
+- Missing environment variables
+- Incorrect build configurations
+- Node.js version compatibility
+
+## Build Commands Reference
+
+### Frontend (React)
+```bash
+# Development build
+cd Front && npm run build
+
+# Production build with source maps disabled
+cd Front && npm run build:nocache
+
+# Check for build issues
+cd Front && npm run build 2>&1 | grep -i error
+```
+
+### Admin (Vite + TypeScript)
+```bash
+# Development build
+cd Admin && npm run build
+
+# Type checking only
+cd Admin && npx tsc --noEmit
+
+# Build with type checking
+cd Admin && npm run build
+```
+
+### Backend (Python)
+```bash
+# Syntax check
+cd Back && python -m py_compile app/main.py
+
+# Run tests
+cd Back && python -m pytest
+
+# Check imports
+cd Back && python -c "import app.main"
+```
+
+## Integration Testing
+
+### Full Stack Build Test
+After making changes across multiple layers:
+
+1. **Backend**: Ensure API endpoints work
+2. **Admin**: Build and test admin functionality
+3. **Frontend**: Build and test user interface
+4. **Integration**: Test data flow between layers
+
+### Build Verification Script
+Create a verification script to run all builds:
+
+```bash
+#!/bin/bash
+# build-verification.sh
+
+echo "Building Backend..."
+cd Back && python -c "import app.main" && echo "✅ Backend OK"
+
+echo "Building Admin..."
+cd ../Admin && npm run build && echo "✅ Admin OK"
+
+echo "Building Frontend..."
+cd ../Front && npm run build && echo "✅ Frontend OK"
+
+echo "🎉 All builds successful!"
+```
+
+## Quality Gates
+
+### Build Success Criteria
+- ✅ Zero build errors
+- ✅ Zero TypeScript compilation errors
+- ✅ All imports resolve correctly
+- ✅ Build output generated successfully
+- ✅ No critical warnings
+
+### Build Failure Response
+- ❌ **STOP** all development work
+- ❌ **FIX** build issues immediately
+- ❌ **DO NOT** proceed with new features
+- ❌ **DO NOT** commit broken builds
+
+## Enforcement
+
+### Mandatory Build Verification
+- **Every code change** must be followed by build verification
+- **Every pull request** must include build verification
+- **Every deployment** must start with successful builds
+- **Every feature completion** must include build verification
+
+### Build Status Reporting
+When reporting task completion, always include:
+- ✅ Frontend build status
+- ✅ Admin build status  
+- ✅ Any build warnings or issues resolved
+- ✅ Build output verification
+
+## Summary
+
+**CRITICAL: Never consider a task complete without successful builds of all modified components.**
+
+This rule ensures:
+- Early detection of build issues
+- Consistent code quality
+- Reliable deployment process
+- Reduced debugging time
+- Better development workflow
+
+**Remember: A feature that doesn't build is not a completed feature.**

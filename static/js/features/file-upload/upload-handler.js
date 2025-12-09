@@ -1,0 +1,78 @@
+/**
+ * File upload handler
+ */
+import { apiClient } from '../../api/client.js';
+import { API_ENDPOINTS } from '../../api/endpoints.js';
+import { fileIdManager } from '../../utils/file-id-manager.js';
+import { showStatus } from '../../utils/error-handler.js';
+
+export class FileUploadHandler {
+    constructor(apiClient, fileIdManager) {
+        this.apiClient = apiClient;
+        this.fileIdManager = fileIdManager;
+    }
+    
+    async uploadFiles(files, statusElement) {
+        if (files.length === 0) {
+            showStatus(statusElement, 'لطفا فایلی انتخاب کنید', 'error');
+            return null;
+        }
+        
+        showStatus(statusElement, 'در حال آپلود فایل‌ها...', 'info');
+        
+        const formData = new FormData();
+        files.forEach(file => {
+            formData.append('files', file);
+        });
+        
+        try {
+            const data = await this.apiClient.post(API_ENDPOINTS.UPLOAD, formData, true);
+            
+            if (data.success) {
+                this.fileIdManager.setFileIds(data.data.file_ids);
+                showStatus(statusElement, data.data.message, 'success');
+                
+                // Populate column lists if available
+                if (data.data.columns && window.populateColumnLists) {
+                    window.populateColumnLists(data.data.columns);
+                }
+                
+                return data.data;
+            } else {
+                showStatus(statusElement, data.error || 'خطا در آپلود فایل‌ها', 'error');
+                return null;
+            }
+        } catch (error) {
+            showStatus(statusElement, 'خطا در ارتباط با سرور', 'error');
+            console.error('Upload error:', error);
+            return null;
+        }
+    }
+    
+    async uploadExclusionFile(file, statusElement, infoElement) {
+        if (!file) return null;
+        
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        showStatus(statusElement, 'در حال آپلود فایل استثنا...', 'info');
+        
+        try {
+            const data = await this.apiClient.post(API_ENDPOINTS.UPLOAD_EXCLUSION, formData, true);
+            
+            if (data.success) {
+                this.fileIdManager.setExclusionFileId(data.data.file_id);
+                showStatus(statusElement, data.data.message, 'success');
+                return data.data;
+            } else {
+                showStatus(statusElement, data.error || 'خطا در آپلود فایل', 'error');
+                return null;
+            }
+        } catch (error) {
+            showStatus(statusElement, 'خطا در ارتباط با سرور', 'error');
+            console.error('Exclusion upload error:', error);
+            return null;
+        }
+    }
+}
+

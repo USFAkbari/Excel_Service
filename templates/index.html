@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ابزار پردازش فایل‌های اکسل</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features/file-upload.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features/processing-options.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features/preview.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features/statistics.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features/download.css') }}">
 </head>
 <body>
     <div class="container">
@@ -57,156 +62,156 @@
             <section class="card">
                 <h2>گزینه‌های پردازش</h2>
                 
-                <div class="options-grid">
-                    <!-- Option 1: Concatenate -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="concatenate" checked>
-                        <span class="checkmark"></span>
-                        <span class="label-text">ادغام فایل‌ها</span>
-                    </label>
+                <!-- Basic Operations -->
+                <div class="options-category">
+                    <h3 class="category-title">عملیات پایه</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="concatenate" checked>
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">ادغام فایل‌ها</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="sort">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">مرتب‌سازی بر اساس ستون</span>
+                        </label>
+                    </div>
+                </div>
 
-                    <!-- Option 2: Find Duplicates -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="findDuplicates">
-                        <span class="checkmark"></span>
-                        <span class="label-text">پیدا کردن و ادغام تکراری‌ها</span>
-                    </label>
+                <!-- Data Cleaning -->
+                <div class="options-category">
+                    <h3 class="category-title">پاکسازی داده</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="findDuplicates">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">پیدا کردن و ادغام تکراری‌ها</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="removeEmptyRows">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف ردیف‌های خالی</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="removeEmptyColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف ستون‌های خالی</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="removeUnnamedColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف ستون‌های Unnamed</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="removeSpecificColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف ستون‌های خاص</span>
+                        </label>
+                    </div>
+                </div>
 
-                    <!-- Option 3: Sort -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="sort">
-                        <span class="checkmark"></span>
-                        <span class="label-text">مرتب‌سازی بر اساس ستون</span>
-                    </label>
+                <!-- Data Conversion -->
+                <div class="options-category">
+                    <h3 class="category-title">تبدیل داده</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="convertToEnglish">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تبدیل اعداد فارسی به انگلیسی</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="convertToPersian">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تبدیل اعداد انگلیسی به فارسی</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="convertTypes">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تبدیل نوع داده</span>
+                        </label>
+                    </div>
+                </div>
 
-                    <!-- Option 4: Convert to English -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="convertToEnglish">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تبدیل اعداد فارسی به انگلیسی</span>
-                    </label>
+                <!-- Column Management -->
+                <div class="options-category">
+                    <h3 class="category-title">مدیریت ستون‌ها</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="removeColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف ستون‌ها</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="renameColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تغییر نام ستون‌ها</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="reorderColumns">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">مرتب‌سازی ترتیب ستون‌ها</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="addCalculatedColumn">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">افزودن ستون محاسباتی</span>
+                        </label>
+                    </div>
+                </div>
 
-                    <!-- Option 5: Convert to Persian -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="convertToPersian">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تبدیل اعداد انگلیسی به فارسی</span>
-                    </label>
+                <!-- Advanced Operations -->
+                <div class="options-category">
+                    <h3 class="category-title">عملیات پیشرفته</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="filter">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">فیلتر داده</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="findReplace">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">جستجو و جایگزینی</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="splitData">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تقسیم داده</span>
+                        </label>
+                    </div>
+                </div>
 
-                    <!-- Option 6: Remove Empty Rows -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeEmptyRows">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف ردیف‌های خالی</span>
-                    </label>
-
-                    <!-- Option 7: Remove Empty Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeEmptyColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف ستون‌های خالی</span>
-                    </label>
-
-                    <!-- Option 8: Filter Data -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="filter">
-                        <span class="checkmark"></span>
-                        <span class="label-text">فیلتر داده</span>
-                    </label>
-
-                    <!-- Option 9: Remove Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف ستون‌ها</span>
-                    </label>
-
-                    <!-- Option 10: Rename Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="renameColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تغییر نام ستون‌ها</span>
-                    </label>
-
-                    <!-- Option 11: Find and Replace -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="findReplace">
-                        <span class="checkmark"></span>
-                        <span class="label-text">جستجو و جایگزینی</span>
-                    </label>
-
-                    <!-- Option 12: Convert Data Types -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="convertTypes">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تبدیل نوع داده</span>
-                    </label>
-
-                    <!-- Option 13: Reorder Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="reorderColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">مرتب‌سازی ستون‌ها</span>
-                    </label>
-
-                    <!-- Option 14: Add Calculated Column -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="addCalculatedColumn">
-                        <span class="checkmark"></span>
-                        <span class="label-text">افزودن ستون محاسباتی</span>
-                    </label>
-
-                    <!-- Option 15: Split Data -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="splitData">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تقسیم داده</span>
-                    </label>
-
-                    <!-- Option 16: Remove Unnamed Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeUnnamedColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف ستون‌های Unnamed</span>
-                    </label>
-
-                    <!-- Option 17: Remove Specific Columns -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeSpecificColumns">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف ستون‌های خاص (date, datetime, success, source)</span>
-                    </label>
-
-                    <!-- Option 18: Normalize Amount Column -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="normalizeAmount">
-                        <span class="checkmark"></span>
-                        <span class="label-text">یکسان‌سازی ستون Amount</span>
-                    </label>
-
-                    <!-- Option 19: Aggregate by Amount -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="aggregateByAmount">
-                        <span class="checkmark"></span>
-                        <span class="label-text">تجمع بر اساس Amount (Full-amount, Count-pay)</span>
-                    </label>
-
-                    <!-- Option 20: Exclude by Mobile -->
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="excludeByMobile">
-                        <span class="checkmark"></span>
-                        <span class="label-text">حذف بر اساس شماره موبایل</span>
-                    </label>
+                <!-- Financial Operations -->
+                <div class="options-category">
+                    <h3 class="category-title">عملیات مالی</h3>
+                    <div class="processing-options__grid">
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="normalizeAmount">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">یکسان‌سازی نام ستون</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="aggregateByAmount">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">تجمع بر اساس ستون</span>
+                        </label>
+                        <label class="processing-options__checkbox-label">
+                            <input type="checkbox" id="excludeByMobile">
+                            <span class="processing-options__checkmark"></span>
+                            <span class="processing-options__label-text">حذف بر اساس شماره موبایل</span>
+                        </label>
+                    </div>
                 </div>
 
                 <!-- Duplicate Group By Options -->
-                <div id="duplicateOptions" class="conditional-options" style="display: none;">
+                <div id="duplicateOptions" class="processing-options__conditional" style="display: none;">
                     <h3>ستون‌های گروه‌بندی برای تکراری‌ها:</h3>
-                    <div id="duplicateGroupBy" class="checkbox-group"></div>
+                    <div id="duplicateGroupBy" class="processing-options__checkbox-group"></div>
                 </div>
 
                 <!-- Sort Options -->
-                <div id="sortOptions" class="conditional-options" style="display: none;">
+                <div id="sortOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تنظیمات مرتب‌سازی:</h3>
                     <div class="form-group">
                         <label for="sortColumn">ستون مرتب‌سازی:</label>
@@ -224,7 +229,7 @@
                 </div>
 
                 <!-- Filter Options -->
-                <div id="filterOptions" class="conditional-options" style="display: none;">
+                <div id="filterOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تنظیمات فیلتر:</h3>
                     <div id="filterRules"></div>
                     <button type="button" id="addFilterRule" class="btn btn-secondary" style="margin-top: 10px;">
@@ -233,13 +238,13 @@
                 </div>
 
                 <!-- Remove Columns Options -->
-                <div id="removeColumnsOptions" class="conditional-options" style="display: none;">
+                <div id="removeColumnsOptions" class="processing-options__conditional" style="display: none;">
                     <h3>ستون‌های مورد نظر برای حذف:</h3>
-                    <div id="columnsToRemove" class="checkbox-group"></div>
+                    <div id="columnsToRemove" class="processing-options__checkbox-group"></div>
                 </div>
 
                 <!-- Rename Columns Options -->
-                <div id="renameColumnsOptions" class="conditional-options" style="display: none;">
+                <div id="renameColumnsOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تغییر نام ستون‌ها:</h3>
                     <div id="renameMappings"></div>
                     <button type="button" id="addRenameMapping" class="btn btn-secondary" style="margin-top: 10px;">
@@ -248,7 +253,7 @@
                 </div>
 
                 <!-- Find and Replace Options -->
-                <div id="findReplaceOptions" class="conditional-options" style="display: none;">
+                <div id="findReplaceOptions" class="processing-options__conditional" style="display: none;">
                     <h3>جستجو و جایگزینی:</h3>
                     <div id="findReplaceRules"></div>
                     <button type="button" id="addFindReplaceRule" class="btn btn-secondary" style="margin-top: 10px;">
@@ -257,7 +262,7 @@
                 </div>
 
                 <!-- Convert Types Options -->
-                <div id="convertTypesOptions" class="conditional-options" style="display: none;">
+                <div id="convertTypesOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تبدیل نوع داده:</h3>
                     <div id="typeConversions"></div>
                     <button type="button" id="addTypeConversion" class="btn btn-secondary" style="margin-top: 10px;">
@@ -266,16 +271,16 @@
                 </div>
 
                 <!-- Reorder Columns Options -->
-                <div id="reorderColumnsOptions" class="conditional-options" style="display: none;">
+                <div id="reorderColumnsOptions" class="processing-options__conditional" style="display: none;">
                     <h3>ترتیب ستون‌ها (کشیدن و رها کردن):</h3>
-                    <div id="columnOrder" class="sortable-list"></div>
+                    <div id="columnOrder" class="processing-options__sortable-list"></div>
                     <button type="button" id="resetColumnOrder" class="btn btn-secondary" style="margin-top: 10px;">
                         بازنشانی ترتیب
                     </button>
                 </div>
 
                 <!-- Calculated Column Options -->
-                <div id="calculatedColumnOptions" class="conditional-options" style="display: none;">
+                <div id="calculatedColumnOptions" class="processing-options__conditional" style="display: none;">
                     <h3>ستون محاسباتی:</h3>
                     <div class="form-group">
                         <label for="calcColumnName">نام ستون جدید:</label>
@@ -297,12 +302,12 @@
                     </div>
                     <div class="form-group">
                         <label>ستون‌های مورد استفاده:</label>
-                        <div id="calcColumns" class="checkbox-group"></div>
+                        <div id="calcColumns" class="processing-options__checkbox-group"></div>
                     </div>
                 </div>
 
                 <!-- Split Data Options -->
-                <div id="splitDataOptions" class="conditional-options" style="display: none;">
+                <div id="splitDataOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تنظیمات تقسیم داده:</h3>
                     <div class="form-group">
                         <label for="splitType">نوع تقسیم:</label>
@@ -323,34 +328,51 @@
                     </div>
                 </div>
 
-                <!-- Normalize Amount Options -->
-                <div id="normalizeAmountOptions" class="conditional-options" style="display: none;">
-                    <h3>تنظیمات یکسان‌سازی Amount:</h3>
+                <!-- Remove Specific Columns Options -->
+                <div id="removeSpecificColumnsOptions" class="processing-options__conditional" style="display: none;">
+                    <h3>تنظیمات حذف ستون‌های خاص:</h3>
                     <div class="form-group">
-                        <label for="amountTargetName">نام ستون هدف:</label>
-                        <input type="text" id="amountTargetName" class="form-control" value="Amount" placeholder="Amount">
+                        <label>ستون‌های مورد نظر برای حذف:</label>
+                        <div id="specificColumnsToRemove" class="processing-options__checkbox-group"></div>
                     </div>
                 </div>
 
-                <!-- Aggregate by Amount Options -->
-                <div id="aggregateByAmountOptions" class="conditional-options" style="display: none;">
-                    <h3>تنظیمات تجمع Amount:</h3>
+                <!-- Normalize Column Name Options -->
+                <div id="normalizeAmountOptions" class="processing-options__conditional" style="display: none;">
+                    <h3>تنظیمات یکسان‌سازی نام ستون:</h3>
                     <div class="form-group">
-                        <label for="amountColumn">ستون Amount:</label>
-                        <input type="text" id="amountColumn" class="form-control" value="Amount" placeholder="Amount">
+                        <label for="normalizeSourceColumn">ستون مبدأ:</label>
+                        <select id="normalizeSourceColumn" class="form-control">
+                            <option value="">-- انتخاب ستون --</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label for="amountSumName">نام ستون جمع:</label>
-                        <input type="text" id="amountSumName" class="form-control" value="Full-amount" placeholder="Full-amount">
+                        <label for="normalizeTargetName">نام ستون هدف:</label>
+                        <input type="text" id="normalizeTargetName" class="form-control" placeholder="نام جدید ستون">
+                    </div>
+                </div>
+
+                <!-- Aggregate by Column Options -->
+                <div id="aggregateByAmountOptions" class="processing-options__conditional" style="display: none;">
+                    <h3>تنظیمات تجمع بر اساس ستون:</h3>
+                    <div class="form-group">
+                        <label for="aggregateColumn">ستون مورد نظر:</label>
+                        <select id="aggregateColumn" class="form-control">
+                            <option value="">-- انتخاب ستون --</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label for="amountCountName">نام ستون تعداد:</label>
-                        <input type="text" id="amountCountName" class="form-control" value="Count-pay" placeholder="Count-pay">
+                        <label for="aggregateSumName">نام ستون جمع:</label>
+                        <input type="text" id="aggregateSumName" class="form-control" placeholder="نام ستون جمع">
+                    </div>
+                    <div class="form-group">
+                        <label for="aggregateCountName">نام ستون تعداد:</label>
+                        <input type="text" id="aggregateCountName" class="form-control" placeholder="نام ستون تعداد">
                     </div>
                 </div>
 
                 <!-- Exclude by Mobile Options -->
-                <div id="excludeByMobileOptions" class="conditional-options" style="display: none;">
+                <div id="excludeByMobileOptions" class="processing-options__conditional" style="display: none;">
                     <h3>تنظیمات حذف بر اساس موبایل:</h3>
                     <div class="form-group">
                         <label>آپلود فایل استثنا (شامل شماره موبایل‌های مورد حذف):</label>
@@ -489,6 +511,6 @@
         </main>
     </div>
 
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

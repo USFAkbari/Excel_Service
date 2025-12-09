@@ -30,5 +30,5 @@ RUN mkdir -p uploads output
 EXPOSE 5000
 
 # Set default command
-CMD ["python", "app.py"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "5000"]
 

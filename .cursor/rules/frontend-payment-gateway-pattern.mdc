@@ -1,0 +1,205 @@
+---
+alwaysApply: true
+---
+# Frontend Payment Gateway Implementation Rules
+
+## Overview
+This rule defines the standard patterns for implementing payment gateway selection in the frontend application.
+
+## Core Components
+
+### 1. PaymentGatewaySelector Component
+- **Location**: `Front/src/components/PaymentGatewaySelector.jsx`
+- **Purpose**: Reusable component for selecting payment gateways
+- **Props**: 
+  - `selectedGateway`: string ('sep' | 'zarinpal')
+  - `onGatewayChange`: function to handle gateway selection
+  - `disabled`: boolean (optional)
+
+### 2. Payment Gateway Utility
+- **Location**: `Front/src/utils/paymentGateway.js`
+- **Functions**:
+  - `initiatePayment(paymentData, token, sid, baseUrl)`: Main payment initiation
+  - `handlePaymentGateway(paymentResponse)`: Handle gateway redirects
+
+## Implementation Patterns
+
+### Payment Data Structure
+All payment requests must include:
+```javascript
+const paymentData = {
+  amount: number,
+  bill_id: string,
+  redirection_url: string,
+  payment_gateway: 'sep' | 'zarinpal', // REQUIRED
+  extra_info?: object // Optional additional data
+};
+```
+
+### State Management Pattern
+```javascript
+const [selectedGateway, setSelectedGateway] = useState('sep');
+```
+
+### Component Integration Pattern
+```jsx
+import PaymentGatewaySelector from '../components/PaymentGatewaySelector';
+
+// In component render:
+<PaymentGatewaySelector 
+  selectedGateway={selectedGateway}
+  onGatewayChange={setSelectedGateway}
+/>
+```
+
+### Mutation Pattern
+```javascript
+const getPaymentLinkMutation = useMutation({
+  mutationFn: async () => {
+    const paymentData = {
+      amount: donateAmount,
+      bill_id: billId,
+      redirection_url: redirectUrl,
+      payment_gateway: selectedGateway // REQUIRED
+    };
+    
+    const response = await authorizedAxios.post('/pay/', paymentData);
+    return response.data;
+  },
+  onSuccess: (paymentResponse) => {
+    handlePaymentGateway(paymentResponse);
+  }
+});
+```
+
+## UI/UX Standards
+
+### Gateway Selection UI
+- Use RadioGroup with two options: SEP and ZarinPal
+- Include gateway icons and descriptions
+- Default selection: SEP
+- Place before payment amount input
+- Use consistent styling with existing forms
+
+### Error Handling
+- Gateway-specific error messages
+- Consistent error display pattern
+- Toast notifications for user feedback
+
+### Loading States
+- Show loading state during payment processing
+- Disable form during payment initiation
+- Consistent loading indicators
+
+## File Structure Requirements
+
+### Components Directory
+```
+Front/src/components/
+├── PaymentGatewaySelector.jsx
+└── [other components]
+```
+
+### Pages Directory
+```
+Front/src/pages/
+├── IslamicPayment/
+│   ├── PayVip.tsx
+│   ├── Nazr/index.jsx
+│   ├── Sadagheh/index.jsx
+│   └── [other payment pages]
+└── [other pages]
+```
+
+## Code Quality Standards
+
+### Import Organization
+```javascript
+// React imports
+import React, { useState } from 'react';
+
+// Third-party imports
+import { useMutation } from 'react-query';
+import { useAuth } from 'hooks/useAuthContext';
+
+// Local imports
+import PaymentGatewaySelector from '../components/PaymentGatewaySelector';
+import { handlePaymentGateway } from 'utils/paymentGateway';
+```
+
+### Error Handling Pattern
+```javascript
+onError: (e) => {
+  if (checkForInvalidToken(e)) return;
+  
+  if (e.response?.data?.message?.includes("Zarinpal error")) {
+    showToast({
+      title: "خطای درگاه پرداخت",
+      description: "ممکن است مبلغ وارد شده مجاز نباشد، آنرا بررسی کنید!",
+      status: "error",
+      duration: 4000,
+      isClosable: true,
+    });
+  } else {
+    showToast({
+      title: "خطایی رخ داد",
+      description: "لطفا اینترنت خود را بررسی کنید.",
+      status: "error",
+      duration: 4000,
+      isClosable: true,
+    });
+  }
+}
+```
+
+## Testing Requirements
+
+### Component Testing
+- Test gateway selection functionality
+- Test payment data structure
+- Test error handling scenarios
+
+### Integration Testing
+- Test payment flow with both gateways
+- Test error scenarios
+- Test loading states
+
+## Migration Checklist
+
+For each payment form:
+1. ✅ Add PaymentGatewaySelector import
+2. ✅ Add selectedGateway state
+3. ✅ Add PaymentGatewaySelector component to render
+4. ✅ Add payment_gateway to paymentData
+5. ✅ Test both gateway options
+6. ✅ Verify error handling
+7. ✅ Check loading states
+
+## Dependencies
+
+### Required Packages (Already Installed)
+- `@chakra-ui/react` - UI components
+- `react-query` - Data fetching
+- `axios` - HTTP requests
+- `react-router-dom` - Routing
+
+### No Additional Packages
+- Use existing packages only
+- No new dependencies required
+
+## Consistency Requirements
+
+### Styling
+- Use Chakra UI components consistently
+- Follow existing color schemes
+- Maintain responsive design patterns
+
+### Code Style
+- Use TypeScript where applicable
+- Follow existing naming conventions
+- Maintain consistent file structure
+
+### User Experience
+- Consistent gateway selection UI across all forms
+- Uniform error handling and messaging
+- Standard loading states and feedback

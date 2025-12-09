@@ -1,0 +1,10 @@
+/* Download Feature Styles - BEM naming */
+.download__result-info {
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    color: #2e7d32;
+    font-weight: 500;
+}
+

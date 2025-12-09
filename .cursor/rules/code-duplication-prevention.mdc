@@ -1,0 +1,132 @@
+---
+alwaysApply: true
+---
+
+# Code Duplication Prevention Rule
+
+## Main Rule
+**Before doing anything, I must check if what I want to do has already been implemented. If it exists, I should edit that instead of writing it again.**
+
+## Guidelines
+
+### 1. Review Existing Code
+- Before writing any new component, API endpoint, or function
+- First, search the entire project
+- Check if a similar implementation already exists
+
+### 2. Use Existing Components
+- For the Persian date picker: use the existing component
+- For city and province dropdowns: use the existing component
+- For other shared components: use components that have already been implemented
+
+### 3. Edit Instead of Duplicating
+- If similar code exists, edit it
+- If a similar component exists, extend it
+- If a similar API endpoint exists, improve it
+
+### 4. Search and Review
+- Use `codebase_search` to find similar code
+- Use `grep` for more precise searching
+- Use `glob_file_search` to find similar files
+
+## Practical Examples
+
+### ❌ اشتباه
+```typescript
+// نوشتن کامپوننت جدید برای دیت پیکر شمسی
+const MyDatePicker = () => { ... }
+```
+
+### ✅ درست
+```typescript
+// استفاده از کامپوننت موجود
+import PersianDatePicker from './existing/PersianDatePicker';
+```
+
+### ❌ اشتباه
+```typescript
+// نوشتن API endpoint جدید برای CRUD
+@api.post('/new-endpoint/')
+async def create_new_item() { ... }
+```
+
+### ✅ درست
+```typescript
+// ویرایش API endpoint موجود
+@api.post('/existing-endpoint/')
+async def create_item() { ... }
+```
+## Review Process
+
+1. **Search**: First, search the entire project
+2. **Review**: Check the existing code
+3. **Compare**: Compare requirements with existing code
+4. **Decide**: Decide whether to edit or create a new component
+5. **Implement**: Act based on the decision
+
+### ❌ اشتباه
+```python
+# نوشتن تابع جدید برای normalize phone
+def normalize_phone(phone): ...
+```
+
+### ✅ درست
+```python
+# استفاده از utility function موجود
+from app.components.utils.phone import normalize_phone_number
+```
+
+### ❌ اشتباه
+```typescript
+// نوشتن modal جدید برای form
+const MyModal = () => { ... }
+```
+
+### ✅ درست
+```typescript
+// استفاده از base modal component موجود
+import BaseModal from './BaseModal';
+```
+
+## Review Process
+
+1. **Search**: First, search the entire project
+2. **Review**: Check the existing code
+3. **Compare**: Compare requirements with existing code
+4. **Decide**: Decide whether to edit or create a new component
+5. **Implement**: Act based on the decision
+
+## Specific Areas to Check
+
+### Frontend Components
+- **Date Pickers**: `DatePickerInputField`, Persian date components
+- **Select Fields**: `FilterInputField`, province/city selects
+- **Modals**: Base modal components, form modals
+- **Tables**: `DataTable`, custom table components
+- **Forms**: Form components, validation components
+
+### Backend Utilities
+- **Phone Numbers**: `normalize_phone_number`, `find_user_by_phone`
+- **CSV Operations**: `create_csv_response`, `parse_csv_content`
+- **Pagination**: `repaginate`, pagination utilities
+- **Validation**: Pydantic models, validation functions
+- **Database**: Common query patterns, aggregation functions
+
+### API Patterns
+- **CRUD Operations**: Standard create, read, update, delete patterns
+- **File Operations**: Upload, download, export endpoints
+- **Search/Filter**: Common filtering and searching patterns
+- **Authentication**: Auth middleware, permission checks
+
+## Goals
+- Reduce code duplication
+- Increase reusability
+- Improve code quality
+- Decrease project size
+- Maintain consistency across the codebase
+
+## Enforcement
+- Always run `codebase_search` before implementing new features
+- Check existing utility functions in `app/components/utils/`
+- Review existing components in `Admin/src/components/` and `Front/src/components/`
+- Look for similar API patterns in existing endpoints
