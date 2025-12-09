@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابزار پردازش فایل‌های اکسل</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ابزار پردازش فایل‌های اکسل</h1>
+            <p class="subtitle">پردازش و ادغام فایل‌های اکسل با قابلیت‌های پیشرفته</p>
+        </header>
+
+        <main>
+            <!-- File Upload Section -->
+            <section class="card">
+                <h2>آپلود فایل‌ها</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" multiple accept=".xlsx,.xls" style="display: none;">
+                    <div class="upload-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>برای آپلود فایل‌ها اینجا کلیک کنید یا فایل‌ها را بکشید</p>
+                        <p class="file-info">فرمت‌های مجاز: .xlsx, .xls</p>
+                    </div>
+                </div>
+                <div id="fileList" class="file-list"></div>
+                <div id="uploadStatus" class="status-message"></div>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button id="previewBtn" class="btn btn-secondary" disabled style="flex: 1;">
+                        پیش‌نمایش داده
+                    </button>
+                    <button id="statisticsBtn" class="btn btn-secondary" disabled style="flex: 1;">
+                        آمار و خلاصه
+                    </button>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section id="previewSection" class="card" style="display: none;">
+                <h2>پیش‌نمایش داده</h2>
+                <div id="previewContent" class="preview-table"></div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statisticsSection" class="card" style="display: none;">
+                <h2>آمار و خلاصه</h2>
+                <div id="statisticsContent"></div>
+            </section>
+
+            <!-- Processing Options Section -->
+            <section class="card">
+                <h2>گزینه‌های پردازش</h2>
+                
+                <div class="options-grid">
+                    <!-- Option 1: Concatenate -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="concatenate" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">ادغام فایل‌ها</span>
+                    </label>
+
+                    <!-- Option 2: Find Duplicates -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="findDuplicates">
+                        <span class="checkmark"></span>
+                        <span class="label-text">پیدا کردن و ادغام تکراری‌ها</span>
+                    </label>
+
+                    <!-- Option 3: Sort -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="sort">
+                        <span class="checkmark"></span>
+                        <span class="label-text">مرتب‌سازی بر اساس ستون</span>
+                    </label>
+
+                    <!-- Option 4: Convert to English -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="convertToEnglish">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تبدیل اعداد فارسی به انگلیسی</span>
+                    </label>
+
+                    <!-- Option 5: Convert to Persian -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="convertToPersian">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تبدیل اعداد انگلیسی به فارسی</span>
+                    </label>
+
+                    <!-- Option 6: Remove Empty Rows -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="removeEmptyRows">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف ردیف‌های خالی</span>
+                    </label>
+
+                    <!-- Option 7: Remove Empty Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="removeEmptyColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف ستون‌های خالی</span>
+                    </label>
+
+                    <!-- Option 8: Filter Data -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filter">
+                        <span class="checkmark"></span>
+                        <span class="label-text">فیلتر داده</span>
+                    </label>
+
+                    <!-- Option 9: Remove Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="removeColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف ستون‌ها</span>
+                    </label>
+
+                    <!-- Option 10: Rename Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="renameColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تغییر نام ستون‌ها</span>
+                    </label>
+
+                    <!-- Option 11: Find and Replace -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="findReplace">
+                        <span class="checkmark"></span>
+                        <span class="label-text">جستجو و جایگزینی</span>
+                    </label>
+
+                    <!-- Option 12: Convert Data Types -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="convertTypes">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تبدیل نوع داده</span>
+                    </label>
+
+                    <!-- Option 13: Reorder Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reorderColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">مرتب‌سازی ستون‌ها</span>
+                    </label>
+
+                    <!-- Option 14: Add Calculated Column -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="addCalculatedColumn">
+                        <span class="checkmark"></span>
+                        <span class="label-text">افزودن ستون محاسباتی</span>
+                    </label>
+
+                    <!-- Option 15: Split Data -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="splitData">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تقسیم داده</span>
+                    </label>
+
+                    <!-- Option 16: Remove Unnamed Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="removeUnnamedColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف ستون‌های Unnamed</span>
+                    </label>
+
+                    <!-- Option 17: Remove Specific Columns -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="removeSpecificColumns">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف ستون‌های خاص (date, datetime, success, source)</span>
+                    </label>
+
+                    <!-- Option 18: Normalize Amount Column -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="normalizeAmount">
+                        <span class="checkmark"></span>
+                        <span class="label-text">یکسان‌سازی ستون Amount</span>
+                    </label>
+
+                    <!-- Option 19: Aggregate by Amount -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="aggregateByAmount">
+                        <span class="checkmark"></span>
+                        <span class="label-text">تجمع بر اساس Amount (Full-amount, Count-pay)</span>
+                    </label>
+
+                    <!-- Option 20: Exclude by Mobile -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="excludeByMobile">
+                        <span class="checkmark"></span>
+                        <span class="label-text">حذف بر اساس شماره موبایل</span>
+                    </label>
+                </div>
+
+                <!-- Duplicate Group By Options -->
+                <div id="duplicateOptions" class="conditional-options" style="display: none;">
+                    <h3>ستون‌های گروه‌بندی برای تکراری‌ها:</h3>
+                    <div id="duplicateGroupBy" class="checkbox-group"></div>
+                </div>
+
+                <!-- Sort Options -->
+                <div id="sortOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات مرتب‌سازی:</h3>
+                    <div class="form-group">
+                        <label for="sortColumn">ستون مرتب‌سازی:</label>
+                        <select id="sortColumn" class="form-control">
+                            <option value="">-- انتخاب ستون --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sortDirection">جهت مرتب‌سازی:</label>
+                        <select id="sortDirection" class="form-control">
+                            <option value="asc">صعودی</option>
+                            <option value="desc">نزولی</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filter Options -->
+                <div id="filterOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات فیلتر:</h3>
+                    <div id="filterRules"></div>
+                    <button type="button" id="addFilterRule" class="btn btn-secondary" style="margin-top: 10px;">
+                        افزودن شرط فیلتر
+                    </button>
+                </div>
+
+                <!-- Remove Columns Options -->
+                <div id="removeColumnsOptions" class="conditional-options" style="display: none;">
+                    <h3>ستون‌های مورد نظر برای حذف:</h3>
+                    <div id="columnsToRemove" class="checkbox-group"></div>
+                </div>
+
+                <!-- Rename Columns Options -->
+                <div id="renameColumnsOptions" class="conditional-options" style="display: none;">
+                    <h3>تغییر نام ستون‌ها:</h3>
+                    <div id="renameMappings"></div>
+                    <button type="button" id="addRenameMapping" class="btn btn-secondary" style="margin-top: 10px;">
+                        افزودن تغییر نام
+                    </button>
+                </div>
+
+                <!-- Find and Replace Options -->
+                <div id="findReplaceOptions" class="conditional-options" style="display: none;">
+                    <h3>جستجو و جایگزینی:</h3>
+                    <div id="findReplaceRules"></div>
+                    <button type="button" id="addFindReplaceRule" class="btn btn-secondary" style="margin-top: 10px;">
+                        افزودن قانون جستجو
+                    </button>
+                </div>
+
+                <!-- Convert Types Options -->
+                <div id="convertTypesOptions" class="conditional-options" style="display: none;">
+                    <h3>تبدیل نوع داده:</h3>
+                    <div id="typeConversions"></div>
+                    <button type="button" id="addTypeConversion" class="btn btn-secondary" style="margin-top: 10px;">
+                        افزودن تبدیل نوع
+                    </button>
+                </div>
+
+                <!-- Reorder Columns Options -->
+                <div id="reorderColumnsOptions" class="conditional-options" style="display: none;">
+                    <h3>ترتیب ستون‌ها (کشیدن و رها کردن):</h3>
+                    <div id="columnOrder" class="sortable-list"></div>
+                    <button type="button" id="resetColumnOrder" class="btn btn-secondary" style="margin-top: 10px;">
+                        بازنشانی ترتیب
+                    </button>
+                </div>
+
+                <!-- Calculated Column Options -->
+                <div id="calculatedColumnOptions" class="conditional-options" style="display: none;">
+                    <h3>ستون محاسباتی:</h3>
+                    <div class="form-group">
+                        <label for="calcColumnName">نام ستون جدید:</label>
+                        <input type="text" id="calcColumnName" class="form-control" placeholder="نام ستون">
+                    </div>
+                    <div class="form-group">
+                        <label for="calcFormulaType">نوع محاسبه:</label>
+                        <select id="calcFormulaType" class="form-control">
+                            <option value="sum">جمع</option>
+                            <option value="average">میانگین</option>
+                            <option value="concat">اتصال متن</option>
+                            <option value="subtract">تفریق</option>
+                            <option value="multiply">ضرب</option>
+                            <option value="divide">تقسیم</option>
+                            <option value="count">شمارش</option>
+                            <option value="max">بیشینه</option>
+                            <option value="min">کمینه</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ستون‌های مورد استفاده:</label>
+                        <div id="calcColumns" class="checkbox-group"></div>
+                    </div>
+                </div>
+
+                <!-- Split Data Options -->
+                <div id="splitDataOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات تقسیم داده:</h3>
+                    <div class="form-group">
+                        <label for="splitType">نوع تقسیم:</label>
+                        <select id="splitType" class="form-control">
+                            <option value="by_row_count">بر اساس تعداد ردیف</option>
+                            <option value="by_column">بر اساس ستون</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="splitRowCountGroup">
+                        <label for="maxRowsPerFile">حداکثر ردیف در هر فایل:</label>
+                        <input type="number" id="maxRowsPerFile" class="form-control" min="1" value="1000">
+                    </div>
+                    <div class="form-group" id="splitColumnGroup" style="display: none;">
+                        <label for="splitColumn">ستون تقسیم:</label>
+                        <select id="splitColumn" class="form-control">
+                            <option value="">-- انتخاب ستون --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Normalize Amount Options -->
+                <div id="normalizeAmountOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات یکسان‌سازی Amount:</h3>
+                    <div class="form-group">
+                        <label for="amountTargetName">نام ستون هدف:</label>
+                        <input type="text" id="amountTargetName" class="form-control" value="Amount" placeholder="Amount">
+                    </div>
+                </div>
+
+                <!-- Aggregate by Amount Options -->
+                <div id="aggregateByAmountOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات تجمع Amount:</h3>
+                    <div class="form-group">
+                        <label for="amountColumn">ستون Amount:</label>
+                        <input type="text" id="amountColumn" class="form-control" value="Amount" placeholder="Amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="amountSumName">نام ستون جمع:</label>
+                        <input type="text" id="amountSumName" class="form-control" value="Full-amount" placeholder="Full-amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="amountCountName">نام ستون تعداد:</label>
+                        <input type="text" id="amountCountName" class="form-control" value="Count-pay" placeholder="Count-pay">
+                    </div>
+                </div>
+
+                <!-- Exclude by Mobile Options -->
+                <div id="excludeByMobileOptions" class="conditional-options" style="display: none;">
+                    <h3>تنظیمات حذف بر اساس موبایل:</h3>
+                    <div class="form-group">
+                        <label>آپلود فایل استثنا (شامل شماره موبایل‌های مورد حذف):</label>
+                        <input type="file" id="exclusionFileInput" accept=".xlsx,.xls" style="display: none;">
+                        <div class="upload-area" id="exclusionUploadArea" style="padding: 20px; margin-top: 10px;">
+                            <div class="upload-content">
+                                <p>برای آپلود فایل استثنا اینجا کلیک کنید</p>
+                                <p class="file-info">فایل باید شامل ستون موبایل باشد</p>
+                            </div>
+                        </div>
+                        <div id="exclusionFileInfo" class="file-list" style="margin-top: 10px;"></div>
+                        <div id="exclusionUploadStatus" class="status-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobileColumn">ستون موبایل در فایل اصلی:</label>
+                        <input type="text" id="mobileColumn" class="form-control" value="mobile" placeholder="mobile">
+                    </div>
+                </div>
+
+                <!-- Output Format -->
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="outputFormat">فرمت خروجی:</label>
+                    <select id="outputFormat" class="form-control">
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="csv">CSV (.csv)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Process Button -->
+            <section class="card">
+                <button id="processBtn" class="btn btn-primary" disabled>
+                    پردازش فایل‌ها
+                </button>
+                <div id="processStatus" class="status-message"></div>
+            </section>
+
+            <!-- Template for Filter Rule -->
+            <template id="filterRuleTemplate">
+                <div class="filter-rule" style="background: white; padding: 15px; margin: 10px 0; border-radius: 6px; border: 1px solid #ddd;">
+                    <div style="display: grid; grid-template-columns: 2fr 2fr 2fr 1fr; gap: 10px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>ستون:</label>
+                            <select class="filter-column form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>عملگر:</label>
+                            <select class="filter-operator form-control">
+                                <option value="equals">برابر است</option>
+                                <option value="not_equals">برابر نیست</option>
+                                <option value="contains">شامل می‌شود</option>
+                                <option value="greater_than">بزرگتر از</option>
+                                <option value="less_than">کوچکتر از</option>
+                                <option value="greater_equal">بزرگتر یا مساوی</option>
+                                <option value="less_equal">کوچکتر یا مساوی</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>مقدار:</label>
+                            <input type="text" class="filter-value form-control">
+                        </div>
+                        <button type="button" class="remove-filter-rule btn btn-danger">حذف</button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Template for Rename Mapping -->
+            <template id="renameMappingTemplate">
+                <div class="rename-mapping" style="background: white; padding: 15px; margin: 10px 0; border-radius: 6px; border: 1px solid #ddd;">
+                    <div style="display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 10px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>ستون قدیمی:</label>
+                            <select class="rename-old form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>نام جدید:</label>
+                            <input type="text" class="rename-new form-control" placeholder="نام جدید">
+                        </div>
+                        <button type="button" class="remove-rename btn btn-danger">حذف</button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Template for Find Replace Rule -->
+            <template id="findReplaceRuleTemplate">
+                <div class="find-replace-rule" style="background: white; padding: 15px; margin: 10px 0; border-radius: 6px; border: 1px solid #ddd;">
+                    <div style="display: grid; grid-template-columns: 2fr 2fr 2fr 1fr; gap: 10px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>ستون:</label>
+                            <select class="fr-column form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>جستجو:</label>
+                            <input type="text" class="fr-find form-control" placeholder="متن مورد جستجو">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>جایگزین:</label>
+                            <input type="text" class="fr-replace form-control" placeholder="متن جایگزین">
+                        </div>
+                        <button type="button" class="remove-fr btn btn-danger">حذف</button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Template for Type Conversion -->
+            <template id="typeConversionTemplate">
+                <div class="type-conversion" style="background: white; padding: 15px; margin: 10px 0; border-radius: 6px; border: 1px solid #ddd;">
+                    <div style="display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 10px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>ستون:</label>
+                            <select class="tc-column form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>نوع جدید:</label>
+                            <select class="tc-type form-control">
+                                <option value="int">عدد صحیح</option>
+                                <option value="float">عدد اعشاری</option>
+                                <option value="str">متن</option>
+                                <option value="datetime">تاریخ و زمان</option>
+                                <option value="bool">بولین</option>
+                            </select>
+                        </div>
+                        <button type="button" class="remove-tc btn btn-danger">حذف</button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Download Section -->
+            <section id="downloadSection" class="card" style="display: none;">
+                <h2>دانلود نتیجه</h2>
+                <div id="resultInfo" class="result-info"></div>
+                <a id="downloadLink" href="#" class="btn btn-success" download>
+                    دانلود فایل پردازش شده
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
