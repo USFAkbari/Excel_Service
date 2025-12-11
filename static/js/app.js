@@ -7,6 +7,8 @@ import { FileUploadFeature } from './features/file-upload/index.js';
 import { PreviewFeature } from './features/preview/index.js';
 import { StatisticsFeature } from './features/statistics/index.js';
 import { ProcessingFeature } from './features/processing/index.js';
+import { i18n } from './utils/i18n.js';
+import { themeManager } from './utils/theme.js';
 
 // Initialize features
 const uploadFeature = new FileUploadFeature(apiClient, fileIdManager);
@@ -16,6 +18,32 @@ const processingFeature = new ProcessingFeature(apiClient, fileIdManager);
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
+    // Setup theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleText = document.getElementById('themeToggleText');
+    if (themeToggle && themeToggleText) {
+        // Set initial theme button text
+        themeToggleText.textContent = themeManager.getCurrentTheme() === 'dark' ? i18n.t('darkTheme') : i18n.t('lightTheme');
+        
+        themeToggle.addEventListener('click', () => {
+            const newTheme = themeManager.toggleTheme();
+            themeToggleText.textContent = newTheme === 'dark' ? i18n.t('darkTheme') : i18n.t('lightTheme');
+        });
+    }
+    
+    // Setup language toggle
+    const languageToggle = document.getElementById('languageToggle');
+    const languageToggleText = document.getElementById('languageToggleText');
+    if (languageToggle && languageToggleText) {
+        // Set initial language button text
+        languageToggleText.textContent = i18n.getCurrentLanguage() === 'fa' ? i18n.t('persian') : i18n.t('english');
+        
+        languageToggle.addEventListener('click', () => {
+            const newLang = i18n.toggleLanguage();
+            languageToggleText.textContent = newLang === 'fa' ? i18n.t('persian') : i18n.t('english');
+        });
+    }
+    
     // Initialize file upload
     const uploadArea = document.getElementById('uploadArea');
     const fileInput = document.getElementById('fileInput');

@@ -1,0 +1,117 @@
+/**
+ * Theme System - CSS Variables for Light and Dark Themes
+ */
+
+/* Light Theme (Default) */
+:root {
+    /* Primary Colors */
+    --primary-color: #109f86;
+    --primary-hover: #0d8a73;
+    --primary-light: #14b8a6;
+    
+    /* Background Colors */
+    --bg-primary: linear-gradient(135deg, #109f86 0%, #0d8a73 100%);
+    --bg-card: #ffffff;
+    --bg-secondary: #f0fdfa;
+    --bg-tertiary: #e6faf5;
+    --bg-hover: #d1f5eb;
+    
+    /* Text Colors */
+    --text-primary: #333333;
+    --text-secondary: #555555;
+    --text-tertiary: #666666;
+    --text-muted: #999999;
+    --text-inverse: #ffffff;
+    
+    /* Border Colors */
+    --border-primary: #109f86;
+    --border-secondary: #d1f5eb;
+    --border-tertiary: #e0e0e0;
+    --border-default: #dddddd;
+    
+    /* Status Colors */
+    --success-bg: #d4edda;
+    --success-text: #155724;
+    --success-border: #c3e6cb;
+    --error-bg: #f8d7da;
+    --error-text: #721c24;
+    --error-border: #f5c6cb;
+    --info-bg: #d1ecf1;
+    --info-text: #0c5460;
+    --info-border: #bee5eb;
+    
+    /* Shadow Colors */
+    --shadow-primary: rgba(16, 159, 134, 0.15);
+    --shadow-secondary: rgba(16, 159, 134, 0.05);
+    --shadow-default: rgba(0, 0, 0, 0.1);
+    
+    /* Button Colors */
+    --btn-primary-bg: linear-gradient(135deg, #109f86 0%, #0d8a73 100%);
+    --btn-primary-hover-shadow: rgba(16, 159, 134, 0.4);
+    --btn-secondary-bg: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    --btn-success-bg: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    --btn-danger-bg: #dc3545;
+    --btn-danger-hover: #c82333;
+    
+    /* Input Colors */
+    --input-border: #dddddd;
+    --input-border-focus: #109f86;
+    --input-bg: #ffffff;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    /* Primary Colors (same as light) */
+    --primary-color: #109f86;
+    --primary-hover: #14b8a6;
+    --primary-light: #0d8a73;
+    
+    /* Background Colors */
+    --bg-primary: linear-gradient(135deg, #0a7a68 0%, #085a4d 100%);
+    --bg-card: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #3a3a3a;
+    --bg-hover: #4a4a4a;
+    
+    /* Text Colors */
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-tertiary: #909090;
+    --text-muted: #707070;
+    --text-inverse: #ffffff;
+    
+    /* Border Colors */
+    --border-primary: #109f86;
+    --border-secondary: #3a5a52;
+    --border-tertiary: #4a4a4a;
+    --border-default: #3a3a3a;
+    
+    /* Status Colors (adjusted for dark theme) */
+    --success-bg: #1e3a1e;
+    --success-text: #4ade80;
+    --success-border: #2d5a2d;
+    --error-bg: #3a1e1e;
+    --error-text: #f87171;
+    --error-border: #5a2d2d;
+    --info-bg: #1e2a3a;
+    --info-text: #60a5fa;
+    --info-border: #2d3a5a;
+    
+    /* Shadow Colors */
+    --shadow-primary: rgba(16, 159, 134, 0.3);
+    --shadow-secondary: rgba(16, 159, 134, 0.1);
+    --shadow-default: rgba(0, 0, 0, 0.3);
+    
+    /* Button Colors */
+    --btn-primary-bg: linear-gradient(135deg, #109f86 0%, #0d8a73 100%);
+    --btn-primary-hover-shadow: rgba(16, 159, 134, 0.5);
+    --btn-secondary-bg: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    --btn-success-bg: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+    --btn-danger-bg: #dc2626;
+    --btn-danger-hover: #b91c1c;
+    
+    /* Input Colors */
+    --input-border: #4a4a4a;
+    --input-border-focus: #109f86;
+    --input-bg: #2d2d2d;
+}

@@ -71,3 +71,33 @@ from-[#109f86] to-[#0d8a73]
 
 ## Summary
 **CRITICAL: The primary color is `#109f86` (teal/cyan green), NOT blue. Always use this color for primary elements.**
+
+## Default Font: Vazir Matn
+
+The default font for the project must be **Vazir Matn**. This font should be applied globally to ensure consistency in typography across all pages and components.
+
+### How to Apply
+
+- **Import the font** in your global styles (e.g., via CSS `@import` or linking in HTML):
+  ```css
+  @import url('https://cdn.fontcdn.ir/Font/Persian/VazirMatn/VazirMatn.css');
+  ```
+
+- **Apply Vazir Matn as the default font in your CSS**:
+  ```css
+  body, 
+  html {
+    font-family: 'Vazir Matn', 'Vazirmatn', 'Vazir', Arial, sans-serif;
+  }
+  ```
+
+- **Tailwind CSS**: Add `"Vazir Matn"` or `"Vazirmatn"` to the `fontFamily` in your Tailwind configuration if applicable.
+
+### Enforcement
+
+- Always use **Vazir Matn** as the default font throughout the project unless a specific font is required for secondary elements.
+- Do not use other fonts as default for content or UI.
+- Ensure that the font is loaded and displayed correctly on all devices.
+
+> **Note**: "Vazir Matn" also goes by "Vazirmatn" in some font CDN providers. Make sure to use the correct font name in your configuration.
+

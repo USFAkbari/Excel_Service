@@ -21,7 +21,11 @@ async def download_file(
     filename: str,
     service: FileDownloadService = Depends(get_download_service)
 ):
-    """Download processed file"""
+    """
+    Download processed file
+    
+    Note: File will be automatically deleted 5 seconds after download starts
+    """
     try:
         return service.get_file_response(filename)
     except ValueError as e:

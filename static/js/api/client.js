@@ -2,12 +2,27 @@
  * Base API client
  */
 import { API_ENDPOINTS } from './endpoints.js';
+import { apiConfig } from '../utils/api-config.js';
 
 export class ApiClient {
+    /**
+     * Build full URL from endpoint
+     * @param {string} endpoint - API endpoint path
+     * @returns {string} Full URL
+     */
+    buildUrl(endpoint) {
+        const baseUrl = apiConfig.getBaseUrl();
+        // Remove trailing slash from baseUrl and leading slash from endpoint
+        const cleanBase = baseUrl.replace(/\/$/, '');
+        const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+        return `${cleanBase}${cleanEndpoint}`;
+    }
+
     /**
      * Make a POST request
      */
     async post(endpoint, data = null, isFormData = false) {
+        const url = this.buildUrl(endpoint);
         const options = {
             method: 'POST',
         };
@@ -19,7 +34,7 @@ export class ApiClient {
             options.body = JSON.stringify(data);
         }
         
-        const response = await fetch(endpoint, options);
+        const response = await fetch(url, options);
         return await response.json();
     }
     
@@ -27,7 +42,8 @@ export class ApiClient {
      * Make a GET request
      */
     async get(endpoint) {
-        const response = await fetch(endpoint);
+        const url = this.buildUrl(endpoint);
+        const response = await fetch(url);
         return await response.json();
     }
 }

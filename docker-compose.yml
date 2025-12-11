@@ -1,23 +1,28 @@
 services:
   excel-processor:
     build: .
-    container_name: excel-processing-service
+    container_name: excel_service
+    networks:
+      - shamim_network
     ports:
       - "5000:5000"
     volumes:
+      # Temporary file storage (files are auto-deleted after processing/download)
       - ./uploads:/app/uploads
       - ./output:/app/output
     environment:
-      - HOST=0.0.0.0
+      - HOST=shamim313.com
       - PORT=5000
       - FLASK_DEBUG=0
+      # Optional: Set API base URL for frontend (defaults to auto-detect based on hostname)
+      # - API_BASE_URL=https://your-api-domain.com
     restart: unless-stopped
     logging:
       driver: "json-file"
       options:
         max-size: "10m"
         max-file: "5"
-        labels: "service,excel-processor"
+        labels: "service,excel_service"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
       interval: 30s
@@ -25,3 +30,6 @@ services:
       retries: 3
       start_period: 40s
 
+networks:
+  shamim_network:
+    external: true

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ابزار پردازش فایل‌های اکسل</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/features/file-upload.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/features/processing-options.css') }}">
@@ -14,14 +15,25 @@
 <body>
     <div class="container">
         <header>
-            <h1>ابزار پردازش فایل‌های اکسل</h1>
-            <p class="subtitle">پردازش و ادغام فایل‌های اکسل با قابلیت‌های پیشرفته</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="flex: 1;"></div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button id="themeToggle" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9em;">
+                        <span id="themeToggleText" data-i18n="lightTheme">روشن</span>
+                    </button>
+                    <button id="languageToggle" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9em;">
+                        <span id="languageToggleText" data-i18n="persian">فارسی</span>
+                    </button>
+                </div>
+            </div>
+            <h1 data-i18n="title">ابزار پردازش فایل‌های اکسل</h1>
+            <p class="subtitle" data-i18n="subtitle">پردازش و ادغام فایل‌های اکسل با قابلیت‌های پیشرفته</p>
         </header>
 
         <main>
             <!-- File Upload Section -->
             <section class="card">
-                <h2>آپلود فایل‌ها</h2>
+                <h2 data-i18n="uploadTitle">آپلود فایل‌ها</h2>
                 <div class="upload-area" id="uploadArea">
                     <input type="file" id="fileInput" multiple accept=".xlsx,.xls" style="display: none;">
                     <div class="upload-content">
@@ -30,83 +42,79 @@
                             <polyline points="17 8 12 3 7 8"></polyline>
                             <line x1="12" y1="3" x2="12" y2="15"></line>
                         </svg>
-                        <p>برای آپلود فایل‌ها اینجا کلیک کنید یا فایل‌ها را بکشید</p>
-                        <p class="file-info">فرمت‌های مجاز: .xlsx, .xls</p>
+                        <p data-i18n="uploadPlaceholder">برای آپلود فایل‌ها اینجا کلیک کنید یا فایل‌ها را بکشید</p>
+                        <p class="file-info" data-i18n="uploadFileInfo">فرمت‌های مجاز: .xlsx, .xls</p>
                     </div>
                 </div>
                 <div id="fileList" class="file-list"></div>
                 <div id="uploadStatus" class="status-message"></div>
                 <div style="margin-top: 15px; display: flex; gap: 10px;">
-                    <button id="previewBtn" class="btn btn-secondary" disabled style="flex: 1;">
-                        پیش‌نمایش داده
-                    </button>
-                    <button id="statisticsBtn" class="btn btn-secondary" disabled style="flex: 1;">
-                        آمار و خلاصه
-                    </button>
+                    <button id="previewBtn" class="btn btn-secondary" disabled style="flex: 1;" data-i18n="previewData">پیش‌نمایش داده</button>
+                    <button id="statisticsBtn" class="btn btn-secondary" disabled style="flex: 1;" data-i18n="statistics">آمار و خلاصه</button>
                 </div>
             </section>
 
             <!-- Preview Section -->
             <section id="previewSection" class="card" style="display: none;">
-                <h2>پیش‌نمایش داده</h2>
+                <h2 data-i18n="previewTitle">پیش‌نمایش داده</h2>
                 <div id="previewContent" class="preview-table"></div>
             </section>
 
             <!-- Statistics Section -->
             <section id="statisticsSection" class="card" style="display: none;">
-                <h2>آمار و خلاصه</h2>
+                <h2 data-i18n="statisticsTitle">آمار و خلاصه</h2>
                 <div id="statisticsContent"></div>
             </section>
 
             <!-- Processing Options Section -->
             <section class="card">
-                <h2>گزینه‌های پردازش</h2>
+                <h2 data-i18n="processingOptions">گزینه‌های پردازش</h2>
                 
                 <!-- Basic Operations -->
                 <div class="options-category">
-                    <h3 class="category-title">عملیات پایه</h3>
+                    <h3 class="category-title" data-i18n="basicOperations">عملیات پایه</h3>
                     <div class="processing-options__grid">
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="concatenate" checked>
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">ادغام فایل‌ها</span>
+                            <span class="processing-options__label-text" data-i18n="concatenate">ادغام فایل‌ها</span>
                         </label>
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="sort">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">مرتب‌سازی بر اساس ستون</span>
+                            <span class="processing-options__label-text" data-i18n="sort">مرتب‌سازی بر اساس ستون</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Data Cleaning -->
                 <div class="options-category">
-                    <h3 class="category-title">پاکسازی داده</h3>
+                    <h3 class="category-title" data-i18n="dataCleaning">پاکسازی داده</h3>
                     <div class="processing-options__grid">
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="findDuplicates">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">پیدا کردن و ادغام تکراری‌ها</span>
+                            <span class="processing-options__label-text" data-i18n="findDuplicates">پیدا کردن و ادغام تکراری‌ها</span>
                         </label>
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="removeEmptyRows">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">حذف ردیف‌های خالی</span>
+                            <span class="processing-options__label-text" data-i18n="removeEmptyRows">حذف ردیف‌های خالی</span>
                         </label>
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="removeEmptyColumns">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">حذف ستون‌های خالی</span>
+                            <span class="processing-options__label-text" data-i18n="removeEmptyColumns">حذف ستون‌های خالی</span>
                         </label>
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="removeUnnamedColumns">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">حذف ستون‌های Unnamed</span>
+                            <span class="processing-options__label-text" data-i18n="removeUnnamedColumns">حذف ستون‌های Unnamed</span>
                         </label>
                         <label class="processing-options__checkbox-label">
                             <input type="checkbox" id="removeSpecificColumns">
                             <span class="processing-options__checkmark"></span>
-                            <span class="processing-options__label-text">حذف ستون‌های خاص</span>
+                            <span class="processing-options__label-text" data-i18n="removeSpecificColumns">حذف ستون‌های خاص</span>
                         </label>
                     </div>
                 </div>
@@ -394,19 +402,17 @@
 
                 <!-- Output Format -->
                 <div class="form-group" style="margin-top: 20px;">
-                    <label for="outputFormat">فرمت خروجی:</label>
+                    <label for="outputFormat" data-i18n="outputFormat">فرمت خروجی:</label>
                     <select id="outputFormat" class="form-control">
-                        <option value="xlsx">Excel (.xlsx)</option>
-                        <option value="csv">CSV (.csv)</option>
+                        <option value="xlsx" data-i18n="excelFormat">Excel (.xlsx)</option>
+                        <option value="csv" data-i18n="csvFormat">CSV (.csv)</option>
                     </select>
                 </div>
             </section>
 
             <!-- Process Button -->
             <section class="card">
-                <button id="processBtn" class="btn btn-primary" disabled>
-                    پردازش فایل‌ها
-                </button>
+                <button id="processBtn" class="btn btn-primary" disabled data-i18n="processFiles">پردازش فایل‌ها</button>
                 <div id="processStatus" class="status-message"></div>
             </section>
 
@@ -502,11 +508,9 @@
 
             <!-- Download Section -->
             <section id="downloadSection" class="card" style="display: none;">
-                <h2>دانلود نتیجه</h2>
+                <h2 data-i18n="downloadTitle">دانلود نتیجه</h2>
                 <div id="resultInfo" class="result-info"></div>
-                <a id="downloadLink" href="#" class="btn btn-success" download>
-                    دانلود فایل پردازش شده
-                </a>
+                <a id="downloadLink" href="#" class="btn btn-success" download data-i18n="download">دانلود فایل پردازش شده</a>
             </section>
         </main>
     </div>

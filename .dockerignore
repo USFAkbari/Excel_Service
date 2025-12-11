@@ -16,11 +16,14 @@ build/
 instance/
 .webassets-cache
 
-# Uploads and Output (will be mounted as volumes)
+# Uploads and Output (temporary files, auto-deleted after processing/download)
+# These directories are mounted as volumes, so we exclude their contents from image
 uploads/*
-!uploads/.gitkeep
 output/*
-!output/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.zip
 
 # IDE
 .vscode/
@@ -46,6 +49,15 @@ docker-compose.yml
 *.md
 !README.md
 
+# Cursor rules (development only)
+.cursor/
+
 # Logs
 *.log
+
+# Screenshots and images (except those needed)
+*.png
+*.jpg
+*.jpeg
+!screenshot.png
 

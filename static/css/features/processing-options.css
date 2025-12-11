@@ -4,10 +4,10 @@
 .options-category {
     margin-bottom: 30px;
     padding: 20px;
-    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
     border-radius: 12px;
-    border: 1px solid #e0e7ff;
-    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.05);
+    border: 1px solid #d1f5eb;
+    box-shadow: 0 2px 4px rgba(16, 159, 134, 0.05);
 }
 
 .options-category:last-child {
@@ -15,12 +15,12 @@
 }
 
 .category-title {
-    color: #667eea;
+    color: #109f86;
     font-size: 1.3em;
     font-weight: 700;
     margin-bottom: 15px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #667eea;
+    border-bottom: 2px solid #109f86;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -29,7 +29,7 @@
 .category-title::before {
     content: '▸';
     font-size: 1.2em;
-    color: #764ba2;
+    color: #0d8a73;
 }
 
 .processing-options__grid {
@@ -46,7 +46,7 @@
     padding: 15px 18px;
     background: white;
     border-radius: 10px;
-    border: 2px solid #e0e7ff;
+    border: 2px solid #d1f5eb;
     transition: all 0.3s ease;
     user-select: none;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -64,20 +64,20 @@
 }
 
 .processing-options__checkbox-label input[type="checkbox"]:checked ~ .processing-options__label-text {
-    color: #667eea;
+    color: #109f86;
     font-weight: 600;
 }
 
 .processing-options__checkbox-label input[type="checkbox"]:checked ~ .processing-options__checkmark {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-color: #667eea;
-    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, #109f86 0%, #0d8a73 100%);
+    border-color: #109f86;
+    box-shadow: 0 2px 6px rgba(16, 159, 134, 0.3);
 }
 
 .processing-options__checkmark {
     width: 26px;
     height: 26px;
-    border: 2px solid #667eea;
+    border: 2px solid #109f86;
     border-radius: 6px;
     margin-left: 15px;
     position: relative;
@@ -121,10 +121,10 @@
 .processing-options__conditional {
     margin-top: 25px;
     padding: 20px;
-    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
     border-radius: 10px;
-    border-right: 4px solid #667eea;
-    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.1);
+    border-right: 4px solid #109f86;
+    box-shadow: 0 2px 6px rgba(16, 159, 134, 0.1);
     animation: slide-in 0.3s ease;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .processing-options__conditional h3 {
-    color: #667eea;
+    color: #109f86;
     margin-bottom: 15px;
     font-size: 1.2em;
     font-weight: 600;
@@ -166,7 +166,7 @@
     padding: 18px;
     margin: 12px 0;
     border-radius: 8px;
-    border: 1px solid #e0e7ff;
+    border: 1px solid #d1f5eb;
     transition: all 0.3s ease;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
@@ -174,17 +174,17 @@
 .processing-options__rule:hover,
 .processing-options__mapping:hover,
 .processing-options__conversion:hover {
-    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.15);
-    border-color: #667eea;
+    box-shadow: 0 4px 8px rgba(16, 159, 134, 0.15);
+    border-color: #109f86;
     transform: translateX(-3px);
 }
 
 .processing-options__sortable-list {
     min-height: 120px;
     padding: 15px;
-    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
     border-radius: 8px;
-    border: 2px dashed #e0e7ff;
+    border: 2px dashed #d1f5eb;
 }
 
 .processing-options__sortable-item {
@@ -204,21 +204,21 @@
 
 .processing-options__sortable-item::before {
     content: '☰';
-    color: #667eea;
+    color: #109f86;
     font-size: 1.2em;
 }
 
 .processing-options__sortable-item:hover {
-    background: linear-gradient(135deg, #f0f2ff 0%, #ffffff 100%);
-    border-color: #667eea;
+    background: linear-gradient(135deg, #e6faf5 0%, #ffffff 100%);
+    border-color: #109f86;
     transform: translateX(-5px);
-    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.15);
+    box-shadow: 0 4px 8px rgba(16, 159, 134, 0.15);
 }
 
 .processing-options__sortable-item--dragging {
     opacity: 0.6;
-    border: 2px dashed #667eea;
-    background: #f0f2ff;
+    border: 2px dashed #109f86;
+    background: #e6faf5;
     transform: rotate(2deg);
 }
 

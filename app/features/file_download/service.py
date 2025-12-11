@@ -1,6 +1,7 @@
 """
 File download service
 """
+import asyncio
 from pathlib import Path
 from fastapi.responses import FileResponse
 from app.shared.storage import StorageManager
@@ -14,7 +15,7 @@ class FileDownloadService:
     
     def get_file_response(self, filename: str) -> FileResponse:
         """
-        Get file response for download
+        Get file response for download and schedule deletion after download
         
         Args:
             filename: Output filename
@@ -38,9 +39,29 @@ class FileDownloadService:
             mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
             download_name = 'processed_result.xlsx'
         
+        # Schedule file deletion after download completes
+        # Use a small delay to ensure file is fully sent before deletion
+        asyncio.create_task(self._delete_file_after_download(file_path))
+        
         return FileResponse(
             path=str(file_path),
             media_type=mimetype,
             filename=download_name
         )
+    
+    async def _delete_file_after_download(self, file_path: Path, delay: float = 5.0):
+        """
+        Delete file after download with a delay
+        
+        Args:
+            file_path: Path to file to delete
+            delay: Delay in seconds before deletion
+        """
+        await asyncio.sleep(delay)
+        try:
+            if file_path.exists():
+                file_path.unlink()
+        except Exception:
+            # Ignore errors during deletion
+            pass
 
