@@ -9,7 +9,7 @@ export class ProcessingOptionsBuilder {
             output_format: document.getElementById('outputFormat')?.value || 'xlsx',
             concatenate: allCheckboxes.concatenate?.checked ?? true,
             find_duplicates: allCheckboxes.findDuplicates?.checked ?? false,
-            duplicate_group_by: this.getDuplicateGroupBy(),
+            duplicate_group_by: this.getDuplicateGroupBy().length > 0 ? this.getDuplicateGroupBy() : null,
             sort: allCheckboxes.sort?.checked ?? false,
             sort_column: document.getElementById('sortColumn')?.value,
             sort_ascending: document.getElementById('sortDirection')?.value === 'asc',
@@ -19,31 +19,31 @@ export class ProcessingOptionsBuilder {
             remove_empty_rows: allCheckboxes.removeEmptyRows?.checked ?? false,
             remove_empty_columns: allCheckboxes.removeEmptyColumns?.checked ?? false,
             filter: allCheckboxes.filter?.checked ?? false,
-            filter_rules: this.collectFilterRules(),
+            filter_rules: this.collectFilterRules().length > 0 ? this.collectFilterRules() : null,
             remove_columns: allCheckboxes.removeColumns?.checked ?? false,
-            columns_to_remove: this.getCheckedValues('#columnsToRemove input[type="checkbox"]:checked'),
+            columns_to_remove: this.getCheckedValues('#columnsToRemove input[type="checkbox"]:checked').length > 0 ? this.getCheckedValues('#columnsToRemove input[type="checkbox"]:checked') : null,
             rename_columns: allCheckboxes.renameColumns?.checked ?? false,
-            rename_map: this.collectRenameMappings(),
+            rename_map: Object.keys(this.collectRenameMappings()).length > 0 ? this.collectRenameMappings() : null,
             find_replace: allCheckboxes.findReplace?.checked ?? false,
-            find_replace_rules: this.collectFindReplaceRules(),
+            find_replace_rules: this.collectFindReplaceRules().length > 0 ? this.collectFindReplaceRules() : null,
             convert_types: allCheckboxes.convertTypes?.checked ?? false,
-            type_conversions: this.collectTypeConversions(),
+            type_conversions: Object.keys(this.collectTypeConversions()).length > 0 ? this.collectTypeConversions() : null,
             reorder_columns: allCheckboxes.reorderColumns?.checked ?? false,
-            column_order: this.collectColumnOrder(),
+            column_order: this.collectColumnOrder().length > 0 ? this.collectColumnOrder() : null,
             add_calculated_column: allCheckboxes.addCalculatedColumn?.checked ?? false,
             calculated_column: this.collectCalculatedColumn(),
             split_data: allCheckboxes.splitData?.checked ?? false,
             split: this.collectSplitOptions(),
             remove_unnamed_columns: allCheckboxes.removeUnnamedColumns?.checked ?? false,
             remove_specific_columns: allCheckboxes.removeSpecificColumns?.checked ?? false,
-            specific_columns_to_remove: this.collectSpecificColumnsToRemove(),
+            specific_columns_to_remove: this.collectSpecificColumnsToRemove().length > 0 ? this.collectSpecificColumnsToRemove() : null,
             normalize_amount: allCheckboxes.normalizeAmount?.checked ?? false,
-            amount_target_name: this.collectNormalizeColumn()?.target_name,
-            normalize_source_column: this.collectNormalizeColumn()?.source_column,
+            amount_target_name: this.collectNormalizeColumn()?.target_name || null,
+            normalize_source_column: this.collectNormalizeColumn()?.source_column || null,
             aggregate_by_amount: allCheckboxes.aggregateByAmount?.checked ?? false,
-            amount_column: this.collectAggregateColumn()?.column,
-            amount_sum_name: this.collectAggregateColumn()?.sum_name,
-            amount_count_name: this.collectAggregateColumn()?.count_name,
+            amount_column: this.collectAggregateColumn()?.column || null,
+            amount_sum_name: this.collectAggregateColumn()?.sum_name || null,
+            amount_count_name: this.collectAggregateColumn()?.count_name || null,
             exclude_by_mobile: allCheckboxes.excludeByMobile?.checked ?? false,
             mobile_column: document.getElementById('mobileColumn')?.value || 'mobile',
             exclusion_mobile_column: null
@@ -143,27 +143,36 @@ export class ProcessingOptionsBuilder {
     
     collectCalculatedColumn() {
         const allCheckboxes = this.getAllCheckboxes();
-        if (!allCheckboxes.addCalculatedColumn?.checked) return {};
+        if (!allCheckboxes.addCalculatedColumn?.checked) return null;
         
         const columns = this.getCheckedValues('#calcColumns input[type="checkbox"]:checked');
+        const columnName = document.getElementById('calcColumnName')?.value;
+        const formulaType = document.getElementById('calcFormulaType')?.value;
+        
+        if (!columnName || !formulaType || columns.length === 0) return null;
+        
         return {
-            column_name: document.getElementById('calcColumnName')?.value,
-            formula_type: document.getElementById('calcFormulaType')?.value,
+            column_name: columnName,
+            formula_type: formulaType,
             columns: columns
         };
     }
     
     collectSplitOptions() {
         const allCheckboxes = this.getAllCheckboxes();
-        if (!allCheckboxes.splitData?.checked) return {};
+        if (!allCheckboxes.splitData?.checked) return null;
         
         const splitType = document.getElementById('splitType')?.value;
+        if (!splitType) return null;
+        
         const options = { split_type: splitType };
         
         if (splitType === 'by_row_count') {
             options.max_rows_per_file = parseInt(document.getElementById('maxRowsPerFile')?.value || '1000');
         } else {
-            options.split_column = document.getElementById('splitColumn')?.value;
+            const splitColumn = document.getElementById('splitColumn')?.value;
+            if (!splitColumn) return null;
+            options.split_column = splitColumn;
         }
         
         return options;
@@ -175,22 +184,33 @@ export class ProcessingOptionsBuilder {
     
     collectNormalizeColumn() {
         const allCheckboxes = this.getAllCheckboxes();
-        if (!allCheckboxes.normalizeAmount?.checked) return {};
+        if (!allCheckboxes.normalizeAmount?.checked) return null;
+        
+        const sourceColumn = document.getElementById('normalizeSourceColumn')?.value;
+        const targetName = document.getElementById('normalizeTargetName')?.value;
+        
+        if (!sourceColumn || !targetName) return null;
         
         return {
-            source_column: document.getElementById('normalizeSourceColumn')?.value,
-            target_name: document.getElementById('normalizeTargetName')?.value
+            source_column: sourceColumn,
+            target_name: targetName
         };
     }
     
     collectAggregateColumn() {
         const allCheckboxes = this.getAllCheckboxes();
-        if (!allCheckboxes.aggregateByAmount?.checked) return {};
+        if (!allCheckboxes.aggregateByAmount?.checked) return null;
+        
+        const column = document.getElementById('aggregateColumn')?.value;
+        const sumName = document.getElementById('aggregateSumName')?.value;
+        const countName = document.getElementById('aggregateCountName')?.value;
+        
+        if (!column || !sumName || !countName) return null;
         
         return {
-            column: document.getElementById('aggregateColumn')?.value,
-            sum_name: document.getElementById('aggregateSumName')?.value,
-            count_name: document.getElementById('aggregateCountName')?.value
+            column: column,
+            sum_name: sumName,
+            count_name: countName
         };
     }
 }

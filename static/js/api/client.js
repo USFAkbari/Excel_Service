@@ -35,6 +35,19 @@ export class ApiClient {
         }
         
         const response = await fetch(url, options);
+        
+        // Check if response is ok
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({ 
+                error: `HTTP ${response.status}: ${response.statusText}` 
+            }));
+            // Throw error with response data
+            const error = new Error(errorData.detail || errorData.error || 'Request failed');
+            error.response = errorData;
+            error.status = response.status;
+            throw error;
+        }
+        
         return await response.json();
     }
     

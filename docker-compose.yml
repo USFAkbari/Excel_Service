@@ -2,8 +2,8 @@ services:
   excel-processor:
     build: .
     container_name: excel_service
-    networks:
-      - shamim_network
+    # networks:
+    #   - shamim_network
     ports:
       - "5000:5000"
     volumes:
@@ -11,7 +11,7 @@ services:
       - ./uploads:/app/uploads
       - ./output:/app/output
     environment:
-      - HOST=shamim313.com
+      - HOST=0.0.0.0
       - PORT=5000
       - FLASK_DEBUG=0
       # Optional: Set API base URL for frontend (defaults to auto-detect based on hostname)
@@ -30,6 +30,6 @@ services:
       retries: 3
       start_period: 40s
 
-networks:
-  shamim_network:
-    external: true
+# networks:
+#   shamim_network:
+#     external: true

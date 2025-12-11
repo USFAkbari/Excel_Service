@@ -30,15 +30,24 @@ export class FileUploadHandler {
             const data = await this.apiClient.post(API_ENDPOINTS.UPLOAD, formData, true);
             
             if (data.success) {
-                this.fileIdManager.setFileIds(data.data.file_ids);
-                showStatus(statusElement, data.data.message || t('uploadSuccess'), 'success');
+                this.fileIdManager.setFileIds(data.file_ids);
+                showStatus(statusElement, data.message || t('uploadSuccess'), 'success');
                 
                 // Populate column lists if available
-                if (data.data.columns && window.populateColumnLists) {
-                    window.populateColumnLists(data.data.columns);
+                if (data.columns && window.populateColumnLists) {
+                    window.populateColumnLists(data.columns);
                 }
                 
-                return data.data;
+                // Enable buttons after successful upload
+                const previewBtn = document.getElementById('previewBtn');
+                const statisticsBtn = document.getElementById('statisticsBtn');
+                const processBtn = document.getElementById('processBtn');
+                
+                if (previewBtn) previewBtn.disabled = false;
+                if (statisticsBtn) statisticsBtn.disabled = false;
+                if (processBtn) processBtn.disabled = false;
+                
+                return data;
             } else {
                 showStatus(statusElement, data.error || t('uploadError'), 'error');
                 return null;
@@ -62,9 +71,9 @@ export class FileUploadHandler {
             const data = await this.apiClient.post(API_ENDPOINTS.UPLOAD_EXCLUSION, formData, true);
             
             if (data.success) {
-                this.fileIdManager.setExclusionFileId(data.data.file_id);
-                showStatus(statusElement, data.data.message || t('uploadSuccess'), 'success');
-                return data.data;
+                this.fileIdManager.setExclusionFileId(data.file_id);
+                showStatus(statusElement, data.message || t('uploadSuccess'), 'success');
+                return data;
             } else {
                 showStatus(statusElement, data.error || t('uploadError'), 'error');
                 return null;

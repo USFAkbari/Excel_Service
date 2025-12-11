@@ -8,7 +8,6 @@ import { PreviewFeature } from './features/preview/index.js';
 import { StatisticsFeature } from './features/statistics/index.js';
 import { ProcessingFeature } from './features/processing/index.js';
 import { i18n } from './utils/i18n.js';
-import { themeManager } from './utils/theme.js';
 
 // Initialize features
 const uploadFeature = new FileUploadFeature(apiClient, fileIdManager);
@@ -18,19 +17,6 @@ const processingFeature = new ProcessingFeature(apiClient, fileIdManager);
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
-    // Setup theme toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const themeToggleText = document.getElementById('themeToggleText');
-    if (themeToggle && themeToggleText) {
-        // Set initial theme button text
-        themeToggleText.textContent = themeManager.getCurrentTheme() === 'dark' ? i18n.t('darkTheme') : i18n.t('lightTheme');
-        
-        themeToggle.addEventListener('click', () => {
-            const newTheme = themeManager.toggleTheme();
-            themeToggleText.textContent = newTheme === 'dark' ? i18n.t('darkTheme') : i18n.t('lightTheme');
-        });
-    }
-    
     // Setup language toggle
     const languageToggle = document.getElementById('languageToggle');
     const languageToggleText = document.getElementById('languageToggleText');
